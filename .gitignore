@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+fedshield-studio/node_modules/
+
+# Build outputs
+dist/
+fedshield-studio/dist/
+*.tsbuildinfo
+
+# Temp & logs
+.build-tmp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+fedshield-studio/python/results/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+
+# Exclude local research paper PDF
+*.pdf
