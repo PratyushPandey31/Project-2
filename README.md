@@ -17,6 +17,36 @@ Pratyush Pandey · Neev Jain · Ankush Sahu &nbsp;|&nbsp; *Mentor:* Pramod Patil
 
 ---
 
+## Problem Statement
+
+- **Privacy Constraint:** Organisations (colleges, hospitals, banks, SMEs) cannot pool raw network traffic logs for centralized IDS training due to privacy and compliance rules.
+- **Poisoning Vulnerability:** Standard Federated Learning (`FedAvg`) collapses under coordinated model poisoning — at 40% sign-reversed updates, accuracy falls to **`42.32%`** (`±22.62%`) with **`65.53%`** false positive rate (FPR).
+- **Hidden Privacy Cost:** Under differential privacy (DP), accuracy at a fixed `0.50` threshold appears flat (`76.30–76.70%`) even while ranking quality (**AUC**) drops by **`−10.96`** points (`90.83% → 79.87%`).
+- **Operational Gap:** Static research metrics alone do not let analysts inspect per-client trust scores, test stealth attacks, verify geometric bounds, tune SOC alert thresholds, or roll back compromised model checkpoints.
+
+## Baseline vs. What Was Delivered
+
+| Stage | Baseline | Delivered in This Repository |
+|---|---|---|
+| **Core Model & Results** | 165 benchmark evaluations on NSL-KDD (`K=20`, `T=25`, seeds `0, 1, 2`, `7,937`-param MLP) | Full verified dataset tables + pure-NumPy reference implementation (`fedshield-studio/python/`) |
+| **Interactive Demo** | None | **FedShield Studio** — 9-module monochrome smoked-glass React + TypeScript console with `Ctrl+K` Command Palette |
+| **Live Simulation** | Static tables only | Real browser-side 20-client non-IID SGD engine (not mocked) + Trust Heatmap + SHA-256 signed CSV/JSON export |
+| **Visual Analytics** | Basic plots | **Cyber Analytics Suite** — 4 radial gauges, 6-axis Defense Radar, Protection Margin Envelope, SOC Risk–Utility Quadrant, 20-Node Threat Ring, & NSL-KDD Shift chart |
+| **Mathematical Proof** | Static worked example | Draggable 2D **Geometric Vector Lab** (Eq. 3–5) including live **Adaptive Tilted Stealth** bypass demo |
+| **Engineering Audit** | Draft equations | 6 verified engineering improvements (`AUD-01`–`AUD-06`) fixed in code & documented in-app |
+
+## Key Numbers at a Glance
+
+| Metric | FedAvg | FedShield (Ours) | Impact |
+|---|---:|---:|---|
+| Clean Accuracy / FPR | 76.12% / 5.57% | **76.45% / 4.49%** | Lowest clean false alarms (`94.89%` precision) |
+| Sign Reversal (40%) | 42.32% (±22.62%) | **77.93% (±3.04%)** | **`+35.61 pts`** saved; FPR `65.53% → 6.58%` |
+| Ablation (Sign 40%) | Clip `68.89%` / Dir `68.93%` | **Both `77.93%`** | **`+9.04 pts`** synergy combining both |
+| DP @ `z = 4` (`ε = 6.8`) | — | Acc `76.51%`, AUC **`79.87%`** | Accuracy hides **`−10.96 pts`** AUC loss |
+| Server Agg. Time | 0.27 ms | **3.71 ms / round** | Negligible overhead vs local training & TLS |
+
+---
+
 ## Overview
 
 **FedShield** enables multiple organisations (colleges, hospitals, banks, SMEs) to collaboratively train a shared Network Intrusion Detection System (IDS) **without pooling raw traffic logs**, while defending against Byzantine/poisoned model updates and measuring client-level differential privacy trade-offs.
@@ -210,16 +240,3 @@ Verifies exact Paper Table XII RDP budgets, Section III-C-2 worked example, and 
 - **Adaptive Attacks:** Non-adaptive attacks only in the paper; add optimization-based attacks (Fang et al., ALIE) and backdoor defenses.
 - **Privacy + Robustness Together:** Investigate MPC/TEE-assisted norm and cosine verification alongside cryptographic secure aggregation.
 - **Multi-Class Attribution:** Extend binary normal-vs-attack scoring to family-level classification with session-level R2L features.
-
----
-
-## Citation
-
-```bibtex
-@misc{pandey2026fedshield,
-  title  = {FedShield: A Privacy-Aware and Poisoning-Resilient Federated Learning Framework for Network Intrusion Detection},
-  author = {Pandey, Pratyush and Jain, Neev and Sahu, Ankush and Patil, Pramod},
-  year   = {2026},
-  note   = {Department of Computer Science and Engineering (Cyber Security), Thakur College of Engineering and Technology, Mumbai}
-}
-```
